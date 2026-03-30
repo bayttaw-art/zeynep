@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeynep Affeder mi?</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #ff9a9e, #fad0c4);
+        overflow: hidden;
+        text-align: center;
+        color: white;
+    }
+
+    h1 {
+        margin-top: 20%;
+        font-size: 3em;
+    }
+
+    .buttons {
+        margin-top: 30px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s;
+    }
+
+    #evet {
+        background-color: #ff4d6d;
+        color: white;
+    }
+
+    #hayir {
+        background-color: white;
+        color: #ff4d6d;
+        position: absolute;
+    }
+
+    .heart {
+        position: absolute;
+        animation: float 5s linear infinite;
+        font-size: 20px;
+    }
+
+    @keyframes float {
+        from {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1 id="soru">Zeynep, beni affeder misin?</h1>
+
+<div class="buttons">
+    <button id="evet">Evet</button>
+    <button id="hayir">Hayır</button>
+</div>
+
+<script>
+    const hayirBtn = document.getElementById("hayir");
+    const evetBtn = document.getElementById("evet");
+    const soru = document.getElementById("soru");
+
+    // Hayır butonu kaçsın 😈
+    hayirBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * window.innerWidth;
+        const y = Math.random() * window.innerHeight;
+        hayirBtn.style.left = x + "px";
+        hayirBtn.style.top = y + "px";
+    });
+
+    // Evet'e basınca mesaj değişsin 💖
+    evetBtn.addEventListener("click", () => {
+        soru.innerHTML = "Teşekkür ederim, seni çok seviyorum ❤️";
+    });
+
+    // Kalpler uçuşsun 💕
+    function kalpOlustur() {
+        const kalp = document.createElement("div");
+        kalp.classList.add("heart");
+        kalp.innerHTML = "❤️";
+        kalp.style.left = Math.random() * 100 + "vw";
+        kalp.style.fontSize = (Math.random() * 20 + 10) + "px";
+        document.body.appendChild(kalp);
+
+        setTimeout(() => {
+            kalp.remove();
+        }, 5000);
+    }
+
+    setInterval(kalpOlustur, 300);
+</script>
+
+</body>
+</html>
